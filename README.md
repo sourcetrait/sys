@@ -1,8 +1,6 @@
-SourceTrait SysBox
+SourceTrait Sys
 ================================================================================
 [![License Badge]][License]
-
-An isolated Fedora system in a box (Podman container).
 
 Usage
 --------------------------------------------------------------------------------
