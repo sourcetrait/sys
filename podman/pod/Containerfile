@@ -1,11 +1,11 @@
 FROM registry.fedoraproject.org/fedora:latest
 USER root
 WORKDIR /root
-RUN --mount=type=bind,from=context,source=attend,target=/mnt/attend,Z bash /mnt/attend/install/root.bash
-RUN --mount=type=bind,from=context,source=attend,target=/mnt/attend,Z bash /mnt/attend/install/homes.bash
+RUN --mount=type=bind,from=context,source=attend/fedora,target=/mnt/attend/fedora,Z bash /mnt/attend/root.bash
+RUN --mount=type=bind,from=context,source=attend/fedora,target=/mnt/attend/fedora,Z bash /mnt/attend/homes.bash
 USER box
 WORKDIR /home/box
-RUN --mount=type=bind,from=context,source=attend,target=/mnt/attend,Z bash /mnt/attend/install/box.bash
+RUN --mount=type=bind,from=context,source=attend/fedora,target=/mnt/attend/fedora,Z bash /mnt/attend/box.bash
 USER root
 WORKDIR /root
 CMD ["/sbin/init"]
