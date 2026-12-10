@@ -16,7 +16,7 @@ const CONTEXT_OPT_SYSBOX_DIR: directory = path self ../../../target/context/pod/
 def main []: nothing -> nothing {
     make_context
     cd $CONTAINER_DIR
-    ^podman build --pull --no-cache -t localhost/syspod --build-context context=($CONTEXT_DIR) .
+    ^podman build --pull --no-cache -t localhost/syspod --build-context context=($CONTEXT_DIR) --squash .
 }
 
 def make_context []: nothing -> nothing {
