@@ -8,7 +8,7 @@ export CARGO_HOME="$UENV_USR_OF/cargo"
 export PATH="$CARGO_HOME/bin:$PATH"
 
 echo "[attend] install rust"
-mapfile -t targets < /mnt/attend/list/rust/target.list
+mapfile -t targets < /mnt/attend/fedora/list/rust/target.list
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs \
 | sh -s -- -y --no-modify-path --default-toolchain none
 rustup set profile complete
@@ -19,7 +19,7 @@ rustup target add --toolchain nightly "${targets[@]}"
 rustup default stable
 
 echo "[attend] cargo install crates"
-mapfile -t crates < /mnt/attend/list/rust/crate.list
+mapfile -t crates < /mnt/attend/fedora/list/rust/crate.list
 for crate in "${crates[@]}"; do
     cargo install --locked "$crate"
 done
